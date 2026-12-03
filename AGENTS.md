@@ -34,3 +34,4 @@ use the editor.
 - Store roles separately from display-name profiles; privileged account functions verify admin access using the caller-scoped role function before loading the privileged client.
 - Parse spreadsheets in a browser worker and paginate Data API reads, so large imports and exports do not freeze the interface or truncate at 1,000 records.
 - Generate teacher audit records with database triggers, so every write path is recorded consistently.
+- Home-screen install is manifest-only (public/manifest.webmanifest), no service worker; offline was not requested.
