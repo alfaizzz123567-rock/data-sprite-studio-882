@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep private content under the client-only authenticated layout; database RLS enforces active roles independently of navigation.
+- Store roles separately from display-name profiles; privileged account functions verify admin access using the caller-scoped role function before loading the privileged client.
+- Parse spreadsheets in a browser worker and paginate Data API reads, so large imports and exports do not freeze the interface or truncate at 1,000 records.
+- Generate teacher audit records with database triggers, so every write path is recorded consistently.

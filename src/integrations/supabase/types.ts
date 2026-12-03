@@ -95,6 +95,22 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          display_name: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          display_name?: string
+          id: string
+        }
+        Update: {
+          display_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           active: boolean

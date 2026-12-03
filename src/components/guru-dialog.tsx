@@ -1,0 +1,19 @@
+import { useState, type FormEvent } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { LoaderCircle, Save, Trash2 } from 'lucide-react'
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { saveGuru, deleteGuru } from '@/lib/guru-data'
+import { validEmail, friendlyError, type Guru, type GuruInput, type Status } from '@/lib/guru-rules'
+import { toast } from 'sonner'
+export function GuruDialog({guru,onClose}:{guru:Guru|null;onClose:()=>void}) {
+ const [value,setValue]=useState<GuruInput>({nama:guru?.nama??'',email:guru?.email??'',sekolah:guru?.sekolah??'',status_sertifikat:guru?.status_sertifikat??'Tidak Berhak'})
+ const [error,setError]=useState(''),[busy,setBusy]=useState(false); const qc=useQueryClient()
+ async function save(e:FormEvent) {e.preventDefault(); setError(''); if(!value.nama.trim()) {setError('Nama guru wajib diisi.');return} if(!validEmail(value.email.trim())) {setError('Masukkan alamat email yang valid.');return} setBusy(true);try {await saveGuru({...value,nama:value.nama.trim(),email:value.email.trim().toLowerCase()},guru?.id);await qc.invalidateQueries({queryKey:['guru']});toast.success(guru?'Perubahan guru berhasil disimpan':'Guru berhasil ditambahkan');onClose()}catch(e){setError(friendlyError(e))}finally{setBusy(false)} }
+ return <Dialog open onOpenChange={open=>{if(!open&&!busy)onClose()}}><DialogContent><DialogTitle>{guru?'Edit Guru':'Tambah Guru'}</DialogTitle><DialogDescription>{guru?'Perbarui informasi dan status sertifikat guru.':'Masukkan informasi guru yang akan didaftarkan.'}</DialogDescription><form className="form-grid" onSubmit={save} noValidate><label>Nama lengkap <input className="field" value={value.nama} onChange={e=>setValue({...value,nama:e.target.value})} placeholder="Contoh: Yusuf Maulana, S.Pd." autoFocus required/></label><label>Email <input className="field" type="email" value={value.email} onChange={e=>setValue({...value,email:e.target.value})} placeholder="nama@example.com" required/></label><label>Sekolah <input className="field" value={value.sekolah} onChange={e=>setValue({...value,sekolah:e.target.value})} placeholder="Nama sekolah (opsional)"/></label><label>Status sertifikat <select className="field" value={value.status_sertifikat} onChange={e=>setValue({...value,status_sertifikat:e.target.value as Status})}><option>Tidak Berhak</option><option>Berhak</option></select></label>{error?<div role="alert" className="form-error">{error}</div>:null}<div className="dialog-actions"><Button type="button" variant="outline" onClick={onClose} disabled={busy}>Batal</Button><Button disabled={busy} type="submit">{busy?<LoaderCircle className="spin"/>:<Save/>}Simpan Guru</Button></div></form></DialogContent></Dialog>
+}
+export function DeleteDialog({guru,onClose}:{guru:Guru;onClose:()=>void}) {
+ const [busy,setBusy]=useState(false),[error,setError]=useState('');const qc=useQueryClient()
+ async function remove(){setBusy(true);try{await deleteGuru(guru.id);await qc.invalidateQueries({queryKey:['guru']});toast.success('Data guru berhasil dihapus');onClose()}catch(e){setError(friendlyError(e))}finally{setBusy(false)}}
+ return <Dialog open onOpenChange={open=>{if(!open&&!busy)onClose()}}><DialogContent><DialogTitle>Hapus data guru?</DialogTitle><DialogDescription>Data {guru.nama} akan dihapus. Tindakan ini tidak dapat dibatalkan dan akan dicatat dalam riwayat.</DialogDescription>{error?<div role="alert" className="form-error">{error}</div>:null}<div className="dialog-actions"><Button variant="outline" onClick={onClose} disabled={busy}>Batal</Button><Button variant="destructive" onClick={remove} disabled={busy}>{busy?<LoaderCircle className="spin"/>:<Trash2/>}Hapus Guru</Button></div></DialogContent></Dialog>
+}
