@@ -35,3 +35,4 @@ use the editor.
 - Parse spreadsheets in a browser worker and paginate Data API reads, so large imports and exports do not freeze the interface or truncate at 1,000 records.
 - Generate teacher audit records with database triggers, so every write path is recorded consistently.
 - Home-screen install is manifest-only (public/manifest.webmanifest), no service worker; offline was not requested.
+- Self sign-up is limited by a BEFORE INSERT trigger on auth.users against allowed_email_domains; admin-created accounts bypass via app_metadata.created_by_admin, because domain rules must hold for every signup path.

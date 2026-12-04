@@ -14,6 +14,19 @@ export type Database = {
   }
   public: {
     Tables: {
+      allowed_email_domains: {
+        Row: {
+          domain: string
+        }
+        ComputedFields: never
+        Insert: {
+          domain: string
+        }
+        Update: {
+          domain?: string
+        }
+        Relationships: []
+      }
       audit_log: {
         Row: {
           aksi: string
@@ -42,6 +55,37 @@ export type Database = {
           id?: string
           user_id?: string | null
           waktu?: string
+        }
+        Relationships: []
+      }
+      berkas: {
+        Row: {
+          created_at: string
+          diunggah_oleh: string | null
+          id: string
+          nama: string
+          path: string
+          tipe: string
+          ukuran: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          diunggah_oleh?: string | null
+          id?: string
+          nama: string
+          path: string
+          tipe?: string
+          ukuran?: number
+        }
+        Update: {
+          created_at?: string
+          diunggah_oleh?: string | null
+          id?: string
+          nama?: string
+          path?: string
+          tipe?: string
+          ukuran?: number
         }
         Relationships: []
       }

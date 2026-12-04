@@ -17,7 +17,7 @@ export const createUser = createServerFn({ method: 'POST' }).middleware([require
   const {data: allowed} = await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'})
   if(!allowed) throw new Error('Tidak memiliki izin admin')
   const {supabaseAdmin} = await import('@/integrations/supabase/client.server')
-  const {data: account,error} = await supabaseAdmin.auth.admin.createUser({email:data.email,password:data.password,email_confirm:true,user_metadata:{display_name:data.name}})
+  const {data: account,error} = await supabaseAdmin.auth.admin.createUser({email:data.email,password:data.password,email_confirm:true,app_metadata:{created_by_admin:true},user_metadata:{display_name:data.name}})
   if(error || !account.user) throw new Error(error?.message ?? 'Gagal membuat pengguna')
   const {error: e} = await supabaseAdmin.from('user_roles').update({role:data.role}).eq('user_id',account.user.id)
   if(e) { await supabaseAdmin.auth.admin.deleteUser(account.user.id); throw new Error(e.message) }
