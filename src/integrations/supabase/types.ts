@@ -139,6 +139,34 @@ export type Database = {
         }
         Relationships: []
       }
+      pengumuman: {
+        Row: {
+          created_at: string
+          dibuat_oleh: string | null
+          id: string
+          isi: string
+          judul: string
+          penting: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dibuat_oleh?: string | null
+          id?: string
+          isi?: string
+          judul: string
+          penting?: boolean
+        }
+        Update: {
+          created_at?: string
+          dibuat_oleh?: string | null
+          id?: string
+          isi?: string
+          judul?: string
+          penting?: boolean
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           display_name: string

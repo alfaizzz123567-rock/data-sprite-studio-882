@@ -36,3 +36,4 @@ use the editor.
 - Generate teacher audit records with database triggers, so every write path is recorded consistently.
 - Home-screen install is manifest-only (public/manifest.webmanifest), no service worker; offline was not requested.
 - Self sign-up is limited by a BEFORE INSERT trigger on auth.users against allowed_email_domains; admin-created accounts bypass via app_metadata.created_by_admin, because domain rules must hold for every signup path.
+- Spreadsheets uploaded in Berkas auto-sync guru by email (insert new, update existing) via src/lib/spreadsheet.ts; the worker scans all sheets for the Nama/Email/Status_Sertifikat header.

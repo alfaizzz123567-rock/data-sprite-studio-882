@@ -17,6 +17,7 @@ import { Route as AuthenticatedBerkasRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedGuruRouteImport } from './routes/_authenticated/guru'
 import { Route as AuthenticatedPenggunaRouteImport } from './routes/_authenticated/pengguna'
+import { Route as AuthenticatedPengumumanRouteImport } from './routes/_authenticated/pengumuman'
 import { Route as AuthenticatedRiwayatRouteImport } from './routes/_authenticated/riwayat'
 
 const IndexRoute = IndexRouteImport.update({
@@ -58,6 +59,11 @@ const AuthenticatedPenggunaRoute = AuthenticatedPenggunaRouteImport.update({
   path: '/pengguna',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPengumumanRoute = AuthenticatedPengumumanRouteImport.update({
+  id: '/pengumuman',
+  path: '/pengumuman',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRiwayatRoute = AuthenticatedRiwayatRouteImport.update({
   id: '/riwayat',
   path: '/riwayat',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/guru': typeof AuthenticatedGuruRoute
   '/pengguna': typeof AuthenticatedPenggunaRoute
+  '/pengumuman': typeof AuthenticatedPengumumanRoute
   '/riwayat': typeof AuthenticatedRiwayatRoute
 }
 export interface FileRoutesByTo {
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/guru': typeof AuthenticatedGuruRoute
   '/pengguna': typeof AuthenticatedPenggunaRoute
+  '/pengumuman': typeof AuthenticatedPengumumanRoute
   '/riwayat': typeof AuthenticatedRiwayatRoute
 }
 export interface FileRoutesById {
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/guru': typeof AuthenticatedGuruRoute
   '/_authenticated/pengguna': typeof AuthenticatedPenggunaRoute
+  '/_authenticated/pengumuman': typeof AuthenticatedPengumumanRoute
   '/_authenticated/riwayat': typeof AuthenticatedRiwayatRoute
 }
 export interface FileRouteTypes {
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/guru'
     | '/pengguna'
+    | '/pengumuman'
     | '/riwayat'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/guru'
     | '/pengguna'
+    | '/pengumuman'
     | '/riwayat'
   id:
     | '__root__'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/guru'
     | '/_authenticated/pengguna'
+    | '/_authenticated/pengumuman'
     | '/_authenticated/riwayat'
   fileRoutesById: FileRoutesById
 }
@@ -195,6 +207,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPenggunaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pengumuman': {
+      id: '/_authenticated/pengumuman'
+      path: '/pengumuman'
+      fullPath: '/pengumuman'
+      preLoaderRoute: typeof AuthenticatedPengumumanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/riwayat': {
       id: '/_authenticated/riwayat'
       path: '/riwayat'
@@ -210,6 +229,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedGuruRoute: typeof AuthenticatedGuruRoute
   AuthenticatedPenggunaRoute: typeof AuthenticatedPenggunaRoute
+  AuthenticatedPengumumanRoute: typeof AuthenticatedPengumumanRoute
   AuthenticatedRiwayatRoute: typeof AuthenticatedRiwayatRoute
 }
 
@@ -218,6 +238,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedGuruRoute: AuthenticatedGuruRoute,
   AuthenticatedPenggunaRoute: AuthenticatedPenggunaRoute,
+  AuthenticatedPengumumanRoute: AuthenticatedPengumumanRoute,
   AuthenticatedRiwayatRoute: AuthenticatedRiwayatRoute,
 }
 
