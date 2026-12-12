@@ -7,3 +7,6 @@
 - [x] Nama tampilan pengguna pada akun dan riwayat perubahan.
 - [x] Akun admin pemilik dibuat.
 - [x] Login admin/member terpisah, daftar email resmi, berkas Word/Excel/PDF/gambar.
+- [ ] Perbaiki login dari kata sandi yang ditempel dengan spasi.
+- [ ] Lupa kata sandi dan halaman atur kata sandi baru dari email.
+- [ ] Kirim tautan pengaturan kata sandi untuk akun yang dibuat admin.

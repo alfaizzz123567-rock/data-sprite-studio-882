@@ -1,5 +1,5 @@
 import { describe,it,expect } from 'vitest'
-import { canWrite,canDelete,validateRows,PAGE_SIZE,summarize,validEmail,type Guru } from '@/lib/guru-rules'
+import { canWrite,canDelete,validateRows,PAGE_SIZE,summarize,validEmail,friendlyError,type Guru } from '@/lib/guru-rules'
 describe('Aturan akses dan data guru',()=>{
  it('admin boleh menambah, mengedit, dan menghapus',()=>{expect(canWrite('admin')).toBe(true);expect(canDelete('admin')).toBe(true)})
  it('operator boleh mengubah tetapi tidak menghapus',()=>{expect(canWrite('operator')).toBe(true);expect(canDelete('operator')).toBe(false)})
@@ -12,4 +12,5 @@ describe('Aturan akses dan data guru',()=>{
  it('hanya mengenali Berhak dan Tidak Berhak',()=>{const result=validateRows([{Nama:'A',Email:'a@example.com',Status_Sertifikat:'Lulus'}],[]);expect(result[0]?.errors).toContain('Status tidak dikenali');expect(validateRows([{Nama:'A',Email:'a@example.com',Status_Sertifikat:'Tidak Berhak'}],[])[0]?.errors).toHaveLength(0)})
  it('sekolah opsional dan gelar nama diperbolehkan',()=>{const result=validateRows([{Nama:'Yusuf Maulana, S.Pd.',Email:'a@example.com',Status_Sertifikat:'Berhak'}],[]);expect(result[0]?.errors).toHaveLength(0);expect(result[0]?.value.nama).toBe('Yusuf Maulana, S.Pd.');expect(result[0]?.value.sekolah).toBe('')})
  it('menghitung persentase serta rekap sekolah',()=>{const rows=[{sekolah:'SD A',status_sertifikat:'Berhak'},{sekolah:'SD A',status_sertifikat:'Tidak Berhak'}] as Guru[];const s=summarize(rows);expect(s.total).toBe(2);expect(s.berhak).toBe(1);expect(s.tidak).toBe(1);expect(s.percent).toBe(50);expect(s.schools[0]).toEqual({sekolah:'SD A',total:2,berhak:1,tidak:1})})
+ it('menjelaskan alamat email yang tidak dapat menerima surat',()=>{expect(friendlyError(new Error('This email address can\'t receive email because its domain has no mail server.'))).toBe('Alamat email ini tidak dapat menerima surat. Gunakan alamat email aktif, misalnya Gmail.')})
 })

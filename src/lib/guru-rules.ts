@@ -34,6 +34,8 @@ export function friendlyError(error: unknown) {
   if (/duplicate|unique|23505/i.test(message)) return 'Email sudah terdaftar. Gunakan email lain.'
   if (/invalid login|credentials/i.test(message)) return 'Email atau kata sandi salah.'
   if (/permission|forbidden|row.level|nonaktif/i.test(message)) return 'Akun tidak memiliki izin atau sudah dinonaktifkan.'
+  if (/no mail server|can't receive email|cannot receive email/i.test(message)) return 'Alamat email ini tidak dapat menerima surat. Gunakan alamat email aktif, misalnya Gmail.'
+  if (/over_email_send_rate_limit|rate limit|too many/i.test(message)) return 'Terlalu banyak email diminta. Tunggu sekitar satu jam lalu coba lagi.'
   if (/fetch|network/i.test(message)) return 'Tidak dapat terhubung. Periksa koneksi Anda.'
   return message || 'Terjadi kesalahan. Silakan coba lagi.'
 }
