@@ -1,0 +1,29 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { useSuspenseQuery, useQueryClient, useMutation } from '@tanstack/react-query'
+import { useState } from 'react'
+import { toast } from 'sonner'
+import { PageHeading, PageFooter } from '@/components/app-shell'
+import { Button } from '@/components/ui/button'
+import { CertificateDownload } from '@/components/certificate-download'
+import { certificateOptions, certificateEligible, imageSource, saveCertificateTemplate, type CertificateTemplate } from '@/lib/certificates'
+import { guruOptions } from '@/lib/guru-data'
+import { friendlyError } from '@/lib/guru-rules'
+import { pageHead } from '@/lib/head'
+export const Route = createFileRoute('/_authenticated/sertifikat')({
+  head: () => pageHead('Sertifikat', 'Sertifikat digital otomatis untuk guru yang dinyatakan lulus.'),
+  loader: async ({ context }) => { await Promise.all([context.queryClient.ensureQueryData(certificateOptions), context.queryClient.ensureQueryData(guruOptions)]) },
+  errorComponent: ({ error }) => <main className="page"><h1>Sertifikat belum dapat dimuat</h1><p>{friendlyError(error)}</p><Button onClick={() => location.reload()}>Coba lagi</Button></main>,
+  notFoundComponent: () => <main className="page">Halaman sertifikat tidak ditemukan.</main>,
+  component: CertificatesPage,
+})
+function CertificatesPage() {
+  const { account } = Route.useRouteContext(); const { data } = useSuspenseQuery(certificateOptions); const { data: guru } = useSuspenseQuery(guruOptions)
+  const passed = guru.filter(certificateEligible)
+  return <main className="page"><PageHeading title="Sertifikat" description="Nama guru lulus otomatis terisi pada template. Unduh sertifikat digital di samping nama."/>{account.role === 'admin' ? <TemplateEditor key={data?.template.updated_at ?? 'empty'} initial={data}/> : !data ? <section className="data-section p-6">Admin belum memasang template sertifikat.</section> : null}<section className="data-section mt-6"><div className="section-head"><div><h2>Guru Lulus <span className="total-tag">{passed.length} guru</span></h2><p>Sertifikat hanya untuk status Berhak. Status mengikuti data guru terbaru.</p></div></div><div className="table-wrap"><table className="data-table"><thead><tr><th>Nama Guru</th><th>Sertifikat Digital</th></tr></thead><tbody>{passed.map(g => <tr key={g.id}><td>{g.nama}</td><td><CertificateDownload guru={g}/></td></tr>)}</tbody></table>{!passed.length ? <div className="empty">Belum ada guru berstatus Berhak.</div> : null}</div></section><PageFooter/></main>
+}
+function TemplateEditor({ initial }: { initial: { template: CertificateTemplate; source: string } | null }) {
+  const qc = useQueryClient(); const [template, setTemplate] = useState<CertificateTemplate>(initial?.template ?? { id: true, path: '', name_x: 50, name_y: 43, font_size: 5, text_color: '#f6d77b', updated_at: '' }); const [source, setSource] = useState(initial?.source ?? ''); const [file, setFile] = useState<File | null>(null)
+  const save = useMutation({ mutationFn: () => saveCertificateTemplate(template, file), onSuccess: async () => { await qc.invalidateQueries({ queryKey: ['certificate-template'] }); toast.success('Template disimpan. Sertifikat guru lulus siap diunduh.') }, onError: error => toast.error(friendlyError(error)) })
+  async function choose(value: File | undefined) { if (!value) return; if (!['image/png', 'image/jpeg'].includes(value.type) || value.size > 20 * 1024 * 1024) { toast.error('Gunakan PNG atau JPG maksimal 20 MB'); return } try { const src = await imageSource(value); const image = new Image(); image.src = src; await image.decode(); setSource(src); setFile(value) } catch { toast.error('Gambar template tidak dapat dibuka') } }
+  return <section className="data-section p-6"><h2>Template Sertifikat</h2><p className="text-muted-foreground mb-4">Unggah template kosong PNG/JPG. Nama otomatis ditempatkan di tengah; sesuaikan posisi bila template berbeda. Tanda tangan dan isi template tidak diubah.</p><label className="block mb-4">Unggah template sertifikat<input type="file" accept="image/png,image/jpeg" aria-label="Unggah template sertifikat" className="field mt-2 w-full" onChange={e => void choose(e.target.files?.[0])}/></label>{source ? <><div className="relative w-full overflow-hidden rounded" style={{ containerType: 'inline-size' }}><img src={source} alt="Template sertifikat" width={1087} height={768} className="w-full h-auto block" fetchPriority="high"/><div className="absolute whitespace-nowrap" style={{ left: `${template.name_x}%`, top: `${template.name_y}%`, transform: 'translate(-50%, -50%)', color: template.text_color, fontFamily: 'Georgia, serif', fontWeight: 'bold', fontSize: `${template.font_size}cqw` }}>Nama Guru Lulus</div></div><div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">{([{ key: 'name_x', label: 'Posisi horizontal nama', min: 10, max: 90 }, { key: 'name_y', label: 'Posisi vertikal nama', min: 5, max: 95 }, { key: 'font_size', label: 'Ukuran nama', min: 1, max: 8 }] as const).map(item => <label key={item.key}>{item.label} ({template[item.key]}%)<input className="block w-full" type="range" min={item.min} max={item.max} step="0.5" aria-label={item.label} value={template[item.key]} onChange={e => setTemplate({ ...template, [item.key]: Number(e.target.value) })}/></label>)}<label>Warna nama<input type="color" aria-label="Warna nama" className="block" value={template.text_color} onChange={e => setTemplate({ ...template, text_color: e.target.value })}/></label></div></> : null}<Button disabled={!source || save.isPending} onClick={() => save.mutate()}>{save.isPending ? 'Menyimpan…' : 'Simpan Template'}</Button></section>
+}

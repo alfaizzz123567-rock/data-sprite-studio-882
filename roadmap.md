@@ -11,3 +11,6 @@
 - [x] Lupa kata sandi dan halaman atur kata sandi baru dari email.
 - [x] Kirim tautan pengaturan kata sandi untuk akun yang dibuat admin.
 - [ ] Uji email pemulihan sampai diterima; menunggu alamat Gmail aktif untuk admin.
+- [x] Template sertifikat privat, pengaturan nama, dan unduhan PDF untuk guru Berhak.
+- [x] Uji PDF dari template pengguna, pembatasan Tidak Berhak, dan tampilan ponsel dengan respons layanan uji.
+- [ ] Pasang template asli dan uji penyimpanan/login nyata; menunggu pemeliharaan Lovable Cloud selesai (perkiraan layanan: 22.00 WIB, 15 Desember 2026).

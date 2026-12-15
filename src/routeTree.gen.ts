@@ -21,6 +21,7 @@ import { Route as AuthenticatedGuruRouteImport } from './routes/_authenticated/g
 import { Route as AuthenticatedPenggunaRouteImport } from './routes/_authenticated/pengguna'
 import { Route as AuthenticatedPengumumanRouteImport } from './routes/_authenticated/pengumuman'
 import { Route as AuthenticatedRiwayatRouteImport } from './routes/_authenticated/riwayat'
+import { Route as AuthenticatedSertifikatRouteImport } from './routes/_authenticated/sertifikat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -81,6 +82,11 @@ const AuthenticatedRiwayatRoute = AuthenticatedRiwayatRouteImport.update({
   path: '/riwayat',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSertifikatRoute = AuthenticatedSertifikatRouteImport.update({
+  id: '/sertifikat',
+  path: '/sertifikat',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/pengguna': typeof AuthenticatedPenggunaRoute
   '/pengumuman': typeof AuthenticatedPengumumanRoute
   '/riwayat': typeof AuthenticatedRiwayatRoute
+  '/sertifikat': typeof AuthenticatedSertifikatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/pengguna': typeof AuthenticatedPenggunaRoute
   '/pengumuman': typeof AuthenticatedPengumumanRoute
   '/riwayat': typeof AuthenticatedRiwayatRoute
+  '/sertifikat': typeof AuthenticatedSertifikatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/_authenticated/pengguna': typeof AuthenticatedPenggunaRoute
   '/_authenticated/pengumuman': typeof AuthenticatedPengumumanRoute
   '/_authenticated/riwayat': typeof AuthenticatedRiwayatRoute
+  '/_authenticated/sertifikat': typeof AuthenticatedSertifikatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/pengguna'
     | '/pengumuman'
     | '/riwayat'
+    | '/sertifikat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/pengguna'
     | '/pengumuman'
     | '/riwayat'
+    | '/sertifikat'
   id:
     | '__root__'
     | '/'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/_authenticated/pengguna'
     | '/_authenticated/pengumuman'
     | '/_authenticated/riwayat'
+    | '/_authenticated/sertifikat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -261,6 +273,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRiwayatRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/sertifikat': {
+      id: '/_authenticated/sertifikat'
+      path: '/sertifikat'
+      fullPath: '/sertifikat'
+      preLoaderRoute: typeof AuthenticatedSertifikatRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -271,6 +290,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPenggunaRoute: typeof AuthenticatedPenggunaRoute
   AuthenticatedPengumumanRoute: typeof AuthenticatedPengumumanRoute
   AuthenticatedRiwayatRoute: typeof AuthenticatedRiwayatRoute
+  AuthenticatedSertifikatRoute: typeof AuthenticatedSertifikatRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -280,6 +300,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPenggunaRoute: AuthenticatedPenggunaRoute,
   AuthenticatedPengumumanRoute: AuthenticatedPengumumanRoute,
   AuthenticatedRiwayatRoute: AuthenticatedRiwayatRoute,
+  AuthenticatedSertifikatRoute: AuthenticatedSertifikatRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -154,3 +154,7 @@
   .admin-table { background:var(--card); border:1px solid var(--border); border-radius:8px; } .admin-table td,.admin-table th { padding:12px; } .dialog-actions button { flex:1; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+.teacher-card .row-actions .certificate-button { width:auto; padding-inline:8px; }
+.bottom-nav { overflow-x:auto; justify-content:flex-start; }
+.bottom-nav a { min-width:65px; }

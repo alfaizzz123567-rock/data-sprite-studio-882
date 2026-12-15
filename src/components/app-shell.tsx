@@ -1,11 +1,11 @@
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
-import { GraduationCap, LayoutDashboard, Users, History, UserCog, FolderOpen, Megaphone, LogOut, ShieldCheck, ChevronRight, School, CalendarDays, CircleHelp } from 'lucide-react'
+import { GraduationCap, LayoutDashboard, Users, History, UserCog, FolderOpen, Megaphone, Award, LogOut, ShieldCheck, ChevronRight, School, CalendarDays, CircleHelp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/integrations/supabase/client'
 import type { ReactNode } from 'react'
 import type { Role } from '@/lib/guru-rules'
-const nav = [{to:'/guru',name:'Daftar Guru',icon:Users},{to:'/dashboard',name:'Dashboard',icon:LayoutDashboard},{to:'/berkas',name:'Berkas',icon:FolderOpen},{to:'/pengumuman',name:'Pengumuman',icon:Megaphone},{to:'/riwayat',name:'Riwayat Perubahan',icon:History,admin:true},{to:'/pengguna',name:'Kelola Pengguna',icon:UserCog,admin:true}] as const
+const nav = [{to:'/guru',name:'Daftar Guru',icon:Users},{to:'/dashboard',name:'Dashboard',icon:LayoutDashboard},{to:'/berkas',name:'Berkas',icon:FolderOpen},{to:'/sertifikat',name:'Sertifikat',icon:Award},{to:'/pengumuman',name:'Pengumuman',icon:Megaphone},{to:'/riwayat',name:'Riwayat Perubahan',icon:History,admin:true},{to:'/pengguna',name:'Kelola Pengguna',icon:UserCog,admin:true}] as const
 export function Brand() { return <div className="brand"><div className="brand-symbol"><GraduationCap size={25}/></div><div className="brand-name"><span>Data Sertifikasi</span><span>Guru</span></div></div> }
 export function AppShell({children,email,name,role}:{children:ReactNode;email:string;name:string;role:Role}) {
  const path=useLocation().pathname, navigate=useNavigate(), qc=useQueryClient()

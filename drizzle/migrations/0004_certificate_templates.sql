@@ -1,0 +1,7 @@
+CREATE TABLE public.certificate_templates (id boolean PRIMARY KEY DEFAULT true, path text NOT NULL, name_x double precision NOT NULL DEFAULT 50, name_y double precision NOT NULL DEFAULT 43, font_size double precision NOT NULL DEFAULT 5, text_color text NOT NULL DEFAULT '#f6d77b', updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE ON public.certificate_templates TO authenticated;
+GRANT ALL ON public.certificate_templates TO service_role;
+ALTER TABLE public.certificate_templates ENABLE ROW LEVEL SECURITY;
+CREATE POLICY templates_read ON public.certificate_templates FOR SELECT TO authenticated USING ((select public.has_role((select auth.uid()),'admin')) OR (select public.has_role((select auth.uid()),'operator')) OR (select public.has_role((select auth.uid()),'viewer')));
+CREATE POLICY templates_insert ON public.certificate_templates FOR INSERT TO authenticated WITH CHECK (id=true AND (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY templates_update ON public.certificate_templates FOR UPDATE TO authenticated USING ((select public.has_role((select auth.uid()),'admin'))) WITH CHECK (id=true AND (select public.has_role((select auth.uid()),'admin')));
