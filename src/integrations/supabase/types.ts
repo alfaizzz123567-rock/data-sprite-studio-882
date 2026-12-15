@@ -89,6 +89,37 @@ export type Database = {
         }
         Relationships: []
       }
+      certificate_templates: {
+        Row: {
+          font_size: number
+          id: boolean
+          name_x: number
+          name_y: number
+          path: string
+          text_color: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          font_size?: number
+          id?: boolean
+          name_x?: number
+          name_y?: number
+          path: string
+          text_color?: string
+          updated_at?: string
+        }
+        Update: {
+          font_size?: number
+          id?: boolean
+          name_x?: number
+          name_y?: number
+          path?: string
+          text_color?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       guru: {
         Row: {
           created_at: string
